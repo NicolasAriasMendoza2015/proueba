@@ -1,7 +1,7 @@
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open('imc-app-v1').then((cache) => {
-      return cache.addAll(['./', './index.html', './styles.css', './script.js']);
+    caches.open('imc-v2').then((cache) => {
+      return cache.addAll(['./', './index.html', './styles.css', './script.js', './manifest.json']);
     })
   );
 });
