@@ -1,0 +1,326 @@
+/* ==========================================================================
+   PALETA AZUL PASTEL Y ESTILOS PRINCIPALES
+   ========================================================================== */
+:root {
+  --bg-gradient-start: #eef6fc;
+  --bg-gradient-end: #d8e9f6;
+  --card-bg: #ffffff;
+  
+  /* Azul Pastel Palette */
+  --pastel-blue-light: #e0f2fe;
+  --pastel-blue-main: #b9e0ff;
+  --pastel-blue-btn: #70b0ff;
+  --pastel-blue-btn-hover: #5298f2;
+  --pastel-blue-dark: #2b5c8f;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  
+  /* Colores Pastel para los estados de salud */
+  --underweight-color: #93c5fd;
+  --normal-color: #86efac;
+  --overweight-color: #fde047;
+  --obesity-color: #fca5a5;
+  
+  --shadow-soft: 0 10px 30px rgba(112, 176, 255, 0.18);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --transition-fast: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text-primary);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.icon-header {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  display: inline-block;
+  background: var(--pastel-blue-light);
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--pastel-blue-dark);
+}
+
+.app-header p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Card Principal */
+.calculator-card {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pastel-blue-dark);
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 12px 14px;
+  padding-right: 48px;
+  border: 2px solid var(--pastel-blue-light);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  outline: none;
+  background-color: #fcfefe;
+  transition: var(--transition-fast);
+}
+
+.input-wrapper input:focus {
+  border-color: var(--pastel-blue-btn);
+  box-shadow: 0 0 0 4px rgba(112, 176, 255, 0.2);
+}
+
+.input-wrapper .unit {
+  position: absolute;
+  right: 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+/* Selector Interactivo de Género */
+.gender-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gender-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid var(--pastel-blue-light);
+  background-color: #fcfefe;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+
+.gender-btn:hover {
+  background-color: var(--pastel-blue-light);
+}
+
+.gender-btn.active {
+  border-color: var(--pastel-blue-btn);
+  background-color: var(--pastel-blue-light);
+  color: var(--pastel-blue-dark);
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(112, 176, 255, 0.2);
+}
+
+/* Botones */
+.button-group {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn {
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--pastel-blue-btn);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(112, 176, 255, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--pastel-blue-btn-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #e2e8f0;
+}
+
+/* Mensaje de Error */
+.error-message {
+  margin-top: 14px;
+  padding: 10px;
+  background-color: #fef2f2;
+  border-left: 4px solid #fca5a5;
+  color: #991b1b;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+/* Resultados */
+.result-container {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--pastel-blue-light);
+  animation: slideUp 0.4s ease-out;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.result-header h2 {
+  font-size: 1.05rem;
+  color: var(--pastel-blue-dark);
+}
+
+.category-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bmi-score {
+  text-align: center;
+  margin: 14px 0;
+}
+
+#bmi-value {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--pastel-blue-dark);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Barra Medidora Visual */
+.range-meter {
+  margin: 20px 0 14px 0;
+}
+
+.meter-bar {
+  height: 12px;
+  width: 100%;
+  border-radius: 6px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  background-color: #e2e8f0;
+}
+
+.meter-segment { height: 100%; }
+.seg-underweight { width: 23%; background-color: var(--underweight-color); }
+.seg-normal      { width: 32%; background-color: var(--normal-color); }
+.seg-overweight  { width: 20%; background-color: var(--overweight-color); }
+.seg-obesity     { width: 25%; background-color: var(--obesity-color); }
+
+.meter-pointer {
+  position: absolute;
+  top: -4px;
+  width: 6px;
+  height: 20px;
+  background-color: #1e293b;
+  border: 2px solid #ffffff;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  transition: left 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.recommendation-text {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  background-color: var(--pastel-blue-light);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  line-height: 1.4;
+}
+
+.hidden { display: none !important; }
+
+.app-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

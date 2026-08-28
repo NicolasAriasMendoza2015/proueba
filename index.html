@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora IMC - Azul Pastel</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="icon-header">⚖️</div>
+      <h1>Calculadora de IMC</h1>
+      <p>Calcula tu Índice de Masa Corporal de forma interactiva</p>
+    </header>
+
+    <main class="calculator-card">
+      <div class="input-group">
+        <label>Género</label>
+        <div class="gender-selector">
+          <button type="button" class="gender-btn active" data-gender="hombre">
+            <span class="gender-icon">👨</span>
+            <span>Hombre</span>
+          </button>
+          <button type="button" class="gender-btn" data-gender="mujer">
+            <span class="gender-icon">👩</span>
+            <span>Mujer</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <div class="input-group">
+          <label for="age">Edad</label>
+          <div class="input-wrapper">
+            <input type="number" id="age" placeholder="25" min="1" max="120">
+            <span class="unit">años</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="weight">Peso</label>
+          <div class="input-wrapper">
+            <input type="number" id="weight" placeholder="70" min="1" step="0.1">
+            <span class="unit">kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="height">Estatura</label>
+        <div class="input-wrapper">
+          <input type="number" id="height" placeholder="170" min="50" max="250">
+          <span class="unit">cm</span>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="btn-calculate" class="btn btn-primary">Calcular IMC</button>
+        <button id="btn-reset" class="btn btn-secondary">Limpiar</button>
+      </div>
+
+      <div id="error-message" class="error-message hidden">
+        ⚠️ Por favor, ingresa un peso y una estatura válidos.
+      </div>
+
+      <section id="result-container" class="result-container hidden">
+        <div class="result-header">
+          <h2>Tu Resultado</h2>
+          <span id="bmi-category" class="category-badge">Normal</span>
+        </div>
+
+        <div class="bmi-score">
+          <span id="bmi-value">22.5</span>
+          <span class="score-label">IMC (kg/m²)</span>
+        </div>
+
+        <div class="range-meter">
+          <div class="meter-bar">
+            <div class="meter-segment seg-underweight" title="Bajo peso (< 18.5)"></div>
+            <div class="meter-segment seg-normal" title="Normal (18.5 - 24.9)"></div>
+            <div class="meter-segment seg-overweight" title="Sobrepeso (25 - 29.9)"></div>
+            <div class="meter-segment seg-obesity" title="Obesidad (≥ 30)"></div>
+            <div id="meter-pointer" class="meter-pointer"></div>
+          </div>
+          <div class="meter-labels">
+            <span>15</span>
+            <span>18.5</span>
+            <span>25</span>
+            <span>30</span>
+            <span>40</span>
+          </div>
+        </div>
+
+        <p id="recommendation-text" class="recommendation-text">
+          ¡Tienes un peso ideal para tu estatura!
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>App Web interactiva • Tonalidades Azul Pastel</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
