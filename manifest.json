@@ -1,0 +1,15 @@
+{
+  "name": "Calculadora IMC",
+  "short_name": "IMC App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef6fc",
+  "theme_color": "#b9e0ff",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3373/3373122.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
